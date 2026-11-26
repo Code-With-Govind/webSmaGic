@@ -47,7 +47,8 @@ app.use(
           allowedOrigins.includes('*') ||
           parsedUrl.hostname === 'localhost' ||
           parsedUrl.hostname.endsWith('.vercel.app') ||
-          parsedUrl.hostname === 'govindwebsolutions.com' ||
+          parsedUrl.hostname === 'websmagic.com' ||
+          parsedUrl.hostname.endsWith('.websmagic.com') ||
           parsedUrl.hostname === 'websmagic.in';
       } catch {
         isAllowed = false;
