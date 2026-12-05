@@ -7,22 +7,17 @@ import {
   CheckCircle2,
   Code,
   Briefcase,
-  Layers,
   Sparkles,
   ArrowRight,
-  User,
-  HeartHandshake,
-  ShieldAlert,
 } from 'lucide-react';
 import useDocumentTitle from '../hooks/useDocumentTitle';
-import SectionHeading from '../components/common/SectionHeading';
 import Badge from '../components/common/Badge';
 import { AGENCY_FOUNDERS } from '../utils/agencyData';
 
 export default function FoundersPage() {
-  useDocumentTitle('Leadership & Founders — WebsMagic');
+  useDocumentTitle('Leadership & Team — WebsMagic');
 
-  const [founder1, founder2] = AGENCY_FOUNDERS;
+  const activeFounders = AGENCY_FOUNDERS.filter((f) => !f.isPlaceholder);
 
   return (
     <div className="py-16 md:py-24">
@@ -34,7 +29,7 @@ export default function FoundersPage() {
             <span>Executive Leadership</span>
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
-            Meet the Founders Behind WebsMagic
+            Meet the Leadership Behind WebsMagic
           </h1>
           <p className="text-lg text-slate-300 leading-relaxed">
             Our agency is steered by hands-on leadership pairing technical software craftsmanship with strategic client advisory.
@@ -43,8 +38,8 @@ export default function FoundersPage() {
 
         {/* Detailed Founder Profiles */}
         <div className="space-y-16 mb-24">
-          {/* FOUNDER 1: GOVIND RATHOD */}
-          <div className="p-8 sm:p-12 rounded-3xl bg-navy-900/90 border border-navy-800 shadow-xl">
+          {activeFounders.map((founder1) => (
+          <div key={founder1.id} className="p-8 sm:p-12 rounded-3xl bg-navy-900/90 border border-navy-800 shadow-xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               {/* Left Column: Avatar & Meta */}
               <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left">
@@ -168,99 +163,7 @@ export default function FoundersPage() {
               </div>
             </div>
           </div>
-
-          {/* FOUNDER 2: CO-FOUNDER & BUSINESS DEVELOPMENT */}
-          <div className="p-8 sm:p-12 rounded-3xl bg-navy-900/90 border border-navy-800 shadow-xl relative overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              {/* Left Column: Avatar & Meta */}
-              <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left">
-                {/* Profile Placeholder Avatar */}
-                <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-navy-800 border-2 border-dashed border-navy-700 flex flex-col items-center justify-center text-slate-400 mb-6">
-                  <User className="w-14 h-14 text-slate-500 mb-2" />
-                  <span className="text-[10px] uppercase tracking-wider text-slate-400 font-mono">
-                    Photo Placeholder
-                  </span>
-                </div>
-
-                <div className="space-y-1 mb-6">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 text-xs font-semibold border border-amber-500/30">
-                    <span className="w-2 h-2 rounded-full bg-amber-400" />
-                    Details To Be Provided
-                  </span>
-                  <h2 className="text-2xl font-bold text-white pt-2">{founder2.name}</h2>
-                  <p className="text-sm font-semibold text-brand-accent">{founder2.role}</p>
-                </div>
-
-                {/* Social Link Placeholder */}
-                <div className="flex items-center gap-3">
-                  <div
-                    className="p-2.5 rounded-xl bg-navy-850 text-slate-500 border border-navy-800 cursor-not-allowed opacity-70"
-                    title="LinkedIn profile link to be configured"
-                  >
-                    <Linkedin className="w-5 h-5" />
-                  </div>
-                  <div
-                    className="p-2.5 rounded-xl bg-navy-850 text-slate-500 border border-navy-800 cursor-not-allowed opacity-70"
-                    title="Direct email to be configured"
-                  >
-                    <Mail className="w-5 h-5" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Bio, Planned Responsibilities, Skills */}
-              <div className="lg:col-span-8 space-y-8">
-                {/* Onboarding Notice */}
-                <div className="p-4 rounded-xl bg-navy-850/60 border border-navy-750 flex items-start gap-3 text-xs text-slate-300">
-                  <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <p>
-                    The official name, photograph, verified biography, and professional links for the co-founder leading Business Development and Marketing will be published upon final corporate onboarding.
-                  </p>
-                </div>
-
-                {/* Introduction */}
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                    Executive Scope & Background
-                  </h3>
-                  <p className="text-base text-slate-200 leading-relaxed">
-                    {founder2.bio}
-                  </p>
-                </div>
-
-                {/* Responsibilities */}
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
-                    <Briefcase className="w-4 h-4 text-brand-accent" />
-                    <span>Business Development Mandate</span>
-                  </h3>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {founder2.responsibilities.map((resp, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-                        <CheckCircle2 className="w-4 h-4 text-brand-accent shrink-0 mt-0.5" />
-                        <span>{resp}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Skills */}
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
-                    <HeartHandshake className="w-4 h-4 text-brand-accent" />
-                    <span>Core Commercial Competencies</span>
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {founder2.technicalSkills.map((skill) => (
-                      <Badge key={skill} variant="default" size="md">
-                        {skill}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
 
         {/* Leadership Synergy Section */}
@@ -275,7 +178,7 @@ export default function FoundersPage() {
             to="/contact"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-secondary text-white font-semibold text-sm shadow-lg shadow-brand-primary/25 transition-all"
           >
-            <span>Start a Conversation with the Founders</span>
+            <span>Start a Conversation with Govind</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </section>

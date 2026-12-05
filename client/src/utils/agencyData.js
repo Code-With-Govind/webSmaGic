@@ -7,8 +7,8 @@ export const COMPANY_CONFIG = {
   name: 'WebsMagic',
   tagline: 'Professional Web Development & Digital Solutions Agency',
   email: 'hello.websmagic@gmail.com',
-  phoneDisplay: '+91 98196 09525',
-  whatsappNumber: '919819609525', // Digits only with country code (e.g. 91 for India)
+  phoneDisplay: '+91 81042 86568',
+  whatsappNumber: '918104286568', // Digits only with country code (e.g. 91 for India)
   location: 'Airoli, Navi Mumbai, Maharashtra, India',
   operatingHours: 'Monday – Saturday: 9:00 AM – 8:00 PM IST',
   responseTime: 'Replies within 24 business hours (Instant on WhatsApp)',
@@ -383,7 +383,7 @@ export const AGENCY_FAQS = [
 export const AGENCY_TRUST_GUARANTEES = [
   {
     title: 'Direct Founder Collaboration',
-    desc: 'You work directly with Govind Rathod and the agency co-founders. No junior account managers or communication silos.',
+    desc: 'You work directly with Govind Rathod. No junior account managers, middlemen, or communication silos.',
     iconName: 'Target',
   },
   {
@@ -534,7 +534,7 @@ export const AGENCY_FOUNDERS = [
   {
     id: 'govind-rathod',
     name: 'Govind Rathod',
-    role: 'Co-founder & Full Stack Developer',
+    role: 'Founder & Full Stack Developer',
     status: 'Active Profile',
     bio: 'Govind is a passionate full-stack developer and software craftsman dedicated to engineering robust, performant web applications and bespoke digital systems. With deep technical expertise across React, Node.js, Express, and database architectures, he spearheads the technical design, architectural integrity, and code quality across all WebsMagic client engagements.',
     responsibilities: [
@@ -566,38 +566,6 @@ export const AGENCY_FOUNDERS = [
       email: 'hello.websmagic@gmail.com',
     },
     isPlaceholder: false,
-  },
-  {
-    id: 'cofounder-business',
-    name: 'Co-founder (Details To Be Provided)',
-    role: 'Co-founder & Business Development / Marketing',
-    status: 'Pending Onboarding',
-    bio: 'The co-founder oversees business development, client relationship management, strategic partnerships, and marketing initiatives for WebsMagic. Verified name, background, professional biography, and public profile links will be updated upon official onboarding.',
-    responsibilities: [
-      'Client acquisition, requirement gathering, and proposal alignment',
-      'Strategic market positioning and agency branding',
-      'Client communications, milestone tracking, and relationship management',
-      'Partnership development and business growth strategy'
-    ],
-    technicalSkills: [
-      'Business Development & Strategy',
-      'Client Relationship Management',
-      'Digital Marketing & Lead Generation',
-      'Project Scope & Requirement Analysis',
-      'Market Research & Competitive Analysis',
-      'Strategic Account Management'
-    ],
-    developmentInterests: [
-      'Digital Transformation for SMBs',
-      'Client Success & Value Delivery',
-      'Growth Strategies for Modern Agencies'
-    ],
-    socialLinks: {
-      github: '',
-      linkedin: '#',
-      email: 'hello.websmagic@gmail.com',
-    },
-    isPlaceholder: true,
   },
 ];
 

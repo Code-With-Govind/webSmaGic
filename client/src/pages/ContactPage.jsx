@@ -132,12 +132,12 @@ export default function ContactPage() {
         // If user chose WhatsApp, launch direct WhatsApp chat with founder
         if (payload.preferredContactMethod === 'WhatsApp') {
           const waText = `Hi WebsMagic! My name is ${payload.fullName}.\nService Required: ${payload.service}\nBudget: ${payload.budget || 'Flexible'}\nProject Requirements: ${payload.projectDescription}`;
-          window.open(`https://wa.me/919819609525?text=${encodeURIComponent(waText)}`, '_blank');
+          window.open(`https://wa.me/${COMPANY_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`, '_blank');
         } else if (payload.preferredContactMethod === 'Email') {
-          // Open pre-filled direct email client to hello.websmagic@gmail.com
+          // Open pre-filled direct email client to business email
           const mailSubject = `WebsMagic Project Inquiry: ${payload.service} - ${payload.fullName}`;
           const mailBody = `Name: ${payload.fullName}\nEmail: ${payload.email}\nPhone: ${payload.phone || 'N/A'}\nCompany: ${payload.company || 'N/A'}\nService: ${payload.service}\nBudget: ${payload.budget || 'Flexible'}\n\nProject Requirements:\n${payload.projectDescription}`;
-          window.open(`mailto:hello.websmagic@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`, '_blank');
+          window.open(`mailto:${COMPANY_CONFIG.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`, '_blank');
         }
 
         // Success: record ID, reset form state
@@ -201,7 +201,7 @@ export default function ContactPage() {
             Let's Discuss Your Project Requirements
           </h1>
           <p className="text-lg text-slate-300 leading-relaxed">
-            Have a project in mind or exploring a web development initiative? Complete the inquiry form below and our co-founders will review your technical specifications.
+            Have a project in mind or exploring a web development initiative? Complete the inquiry form below and our team will review your technical specifications.
           </p>
         </div>
 

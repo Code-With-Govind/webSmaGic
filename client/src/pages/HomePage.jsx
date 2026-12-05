@@ -520,19 +520,19 @@ export default function HomePage() {
                 Agency Leadership
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                Meet the Founders
+                Meet the Leadership
               </h2>
             </div>
             <Link
               to="/founders"
               className="inline-flex items-center gap-2 text-sm font-semibold text-brand-accent hover:text-white transition-colors shrink-0"
             >
-              <span>View Full Leadership Profiles</span>
+              <span>View Full Leadership Profile</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className={AGENCY_FOUNDERS.length === 1 ? 'max-w-3xl' : 'grid grid-cols-1 md:grid-cols-2 gap-8'}>
             {AGENCY_FOUNDERS.map((founder) => (
               <div
                 key={founder.id}
@@ -641,7 +641,7 @@ export default function HomePage() {
             <div>
               <h4 className="text-sm font-bold text-white">Have a specific question about your project?</h4>
               <p className="text-xs text-slate-300 mt-0.5">
-                Our founders reply directly on WhatsApp — no sales reps, no delay.
+                Get direct answers from our founder on WhatsApp — no sales reps, no delay.
               </p>
             </div>
             <a
@@ -675,7 +675,7 @@ export default function HomePage() {
               </h2>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Whether you need a new corporate website, an online storefront, or custom software for your business, Govind Rathod and the agency founders are ready to consult on your requirements.
+                Whether you need a new corporate website, an online storefront, or custom software for your business, Govind Rathod and the WebsMagic team are ready to consult on your requirements.
               </p>
 
               <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">

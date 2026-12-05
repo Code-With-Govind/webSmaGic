@@ -48,7 +48,7 @@ export default function AboutPage() {
     'Clean component abstractions preventing brittle, tightly coupled code',
     'Modern security safeguards against cross-site scripting and unauthorized data access',
     'Semantic HTML5 structure ensuring search engine spiders correctly index your content',
-    'Direct communication channels with the technical and business co-founders'
+    'Direct communication channels with the founder and engineering leadership'
   ];
 
   return (
@@ -189,14 +189,14 @@ export default function AboutPage() {
             Meet the Leaders Behind the Agency
           </h3>
           <p className="text-sm text-slate-300 max-w-xl mx-auto mb-6">
-            Get to know Govind Rathod and the agency co-founders on our dedicated team page.
+            Get to know Govind Rathod and our engineering leadership on our dedicated team page.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/founders"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-primary hover:bg-brand-secondary text-white text-sm font-semibold transition-colors"
             >
-              <span>Explore Founder Profiles</span>
+              <span>Explore Leadership Profile</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
