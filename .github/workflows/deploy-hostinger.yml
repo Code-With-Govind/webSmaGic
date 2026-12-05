@@ -33,30 +33,61 @@ jobs:
       - name: Verify .htaccess is in dist
         run: test -f client/dist/.htaccess
 
-      - name: Sanitize FTP connection settings
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Deploy dist files to Hostinger via FTPS
         shell: bash
         env:
           RAW_SERVER: ${{ secrets.FTP_SERVER }}
           RAW_USER: ${{ secrets.FTP_USERNAME }}
+          FTP_PASS: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR_OVERRIDE: ${{ secrets.FTP_SERVER_DIR }}
         run: |
+          set -euo pipefail
+
           CLEAN_SERVER=$(printf '%s' "$RAW_SERVER" | sed -e 's|^[a-zA-Z]*://||' -e 's|^[^@]*@||' -e 's|/.*$||' -e 's|:[0-9]*$||' | tr -d '[:space:]')
           CLEAN_USER=$(printf '%s' "$RAW_USER" | tr -d '[:space:]')
+
           if [ -z "$CLEAN_SERVER" ]; then
             echo "Error: FTP_SERVER secret is empty." >&2
             exit 1
           fi
+
           echo "::add-mask::$CLEAN_SERVER"
           echo "::add-mask::$CLEAN_USER"
-          echo "CLEAN_FTP_SERVER=$CLEAN_SERVER" >> "$GITHUB_ENV"
-          echo "CLEAN_FTP_USERNAME=$CLEAN_USER" >> "$GITHUB_ENV"
 
-      - name: Deploy dist files to Hostinger via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ env.CLEAN_FTP_SERVER }}
-          username: ${{ env.CLEAN_FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          security: loose
-          local-dir: ./client/dist/
-          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          # Escape backslashes and double quotes for lftp script
+          ESC_USER=$(printf '%s' "$CLEAN_USER" | sed 's/\\/\\\\/g; s/"/\\"/g')
+          ESC_PASS=$(printf '%s' "$FTP_PASS" | sed 's/\\/\\\\/g; s/"/\\"/g')
+
+          LFTP_COMMON="
+            set ftp:ssl-allow true;
+            set ftp:ssl-force false;
+            set ssl:verify-certificate false;
+            set ftp:passive-mode true;
+            set net:timeout 30;
+            set net:max-retries 3;
+            set net:reconnect-interval-base 5;
+            open \"$CLEAN_SERVER\";
+            user \"$ESC_USER\" \"$ESC_PASS\";
+          "
+
+          TARGET_DIR="${FTP_DIR_OVERRIDE:-}"
+          if [ -z "$TARGET_DIR" ]; then
+            ROOT_LIST=$(lftp -e "$LFTP_COMMON cls -1; bye" 2>&1 || true)
+            if echo "$ROOT_LIST" | grep -qxE "public_html/?"; then
+              TARGET_DIR="public_html"
+            else
+              TARGET_DIR="."
+            fi
+          fi
+
+          echo "Deploying client/dist to Hostinger directory: $TARGET_DIR"
+
+          lftp -e "
+            $LFTP_COMMON
+            set cmd:fail-exit true;
+            mirror --reverse --verbose --no-perms --parallel=1 client/dist $TARGET_DIR;
+            bye
+          "
