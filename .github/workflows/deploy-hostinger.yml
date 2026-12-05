@@ -33,6 +33,67 @@ jobs:
       - name: Verify .htaccess is in dist
         run: test -f client/dist/.htaccess
 
+      - name: Detect Hostinger web root directory
+        id: detect-dir
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR_OVERRIDE: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          npm install --prefix /tmp/ftpcheck --no-save basic-ftp >/dev/null 2>&1
+          NODE_PATH=/tmp/ftpcheck/node_modules node -e '
+            const fs = require("fs");
+            const ftp = require("basic-ftp");
+            (async () => {
+              if (process.env.FTP_DIR_OVERRIDE) {
+                console.log("Using FTP_SERVER_DIR override:", process.env.FTP_DIR_OVERRIDE);
+                fs.appendFileSync(process.env.GITHUB_OUTPUT, `target_dir=${process.env.FTP_DIR_OVERRIDE}\n`);
+                return;
+              }
+              const client = new ftp.Client();
+              try {
+                try {
+                  await client.access({
+                    host: process.env.FTP_SERVER,
+                    user: process.env.FTP_USERNAME,
+                    password: process.env.FTP_PASSWORD,
+                    secure: true,
+                    secureOptions: { rejectUnauthorized: false },
+                  });
+                } catch {
+                  await client.access({
+                    host: process.env.FTP_SERVER,
+                    user: process.env.FTP_USERNAME,
+                    password: process.env.FTP_PASSWORD,
+                    secure: false,
+                  });
+                }
+                const list = await client.list();
+                const names = list.map((f) => f.name);
+                console.log("FTP root entries:", names.join(", "));
+                let targetDir = "./";
+                if (names.includes("domains")) {
+                  try {
+                    await client.cd("domains/websmagic.com/public_html");
+                    targetDir = "./domains/websmagic.com/public_html/";
+                  } catch {
+                    if (names.includes("public_html")) targetDir = "./public_html/";
+                  }
+                } else if (names.includes("public_html")) {
+                  targetDir = "./public_html/";
+                }
+                console.log("Detected target_dir:", targetDir);
+                fs.appendFileSync(process.env.GITHUB_OUTPUT, `target_dir=${targetDir}\n`);
+              } finally {
+                client.close();
+              }
+            })().catch((err) => {
+              console.error(err);
+              process.exit(1);
+            });
+          '
+
       - name: Deploy dist files to Hostinger via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -42,4 +103,4 @@ jobs:
           protocol: ftps
           security: loose
           local-dir: ./client/dist/
-          server-dir: ${{ secrets.FTP_SERVER_DIR || './public_html/' }}
+          server-dir: ${{ steps.detect-dir.outputs.target_dir }}
