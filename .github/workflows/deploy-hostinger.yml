@@ -18,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: client/package-lock.json
 
@@ -33,11 +33,28 @@ jobs:
       - name: Verify .htaccess is in dist
         run: test -f client/dist/.htaccess
 
+      - name: Sanitize FTP connection settings
+        shell: bash
+        env:
+          RAW_SERVER: ${{ secrets.FTP_SERVER }}
+          RAW_USER: ${{ secrets.FTP_USERNAME }}
+        run: |
+          CLEAN_SERVER=$(printf '%s' "$RAW_SERVER" | sed -e 's|^[a-zA-Z]*://||' -e 's|^[^@]*@||' -e 's|/.*$||' -e 's|:[0-9]*$||' | tr -d '[:space:]')
+          CLEAN_USER=$(printf '%s' "$RAW_USER" | tr -d '[:space:]')
+          if [ -z "$CLEAN_SERVER" ]; then
+            echo "Error: FTP_SERVER secret is empty." >&2
+            exit 1
+          fi
+          echo "::add-mask::$CLEAN_SERVER"
+          echo "::add-mask::$CLEAN_USER"
+          echo "CLEAN_FTP_SERVER=$CLEAN_SERVER" >> "$GITHUB_ENV"
+          echo "CLEAN_FTP_USERNAME=$CLEAN_USER" >> "$GITHUB_ENV"
+
       - name: Deploy dist files to Hostinger via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: ${{ env.CLEAN_FTP_SERVER }}
+          username: ${{ env.CLEAN_FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           security: loose
