@@ -36,7 +36,7 @@ jobs:
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
 
-      - name: Deploy dist files to Hostinger via FTPS
+      - name: Deploy dist files to Hostinger via FTP
         shell: bash
         env:
           RAW_SERVER: ${{ secrets.FTP_SERVER }}
@@ -57,14 +57,11 @@ jobs:
           echo "::add-mask::$CLEAN_SERVER"
           echo "::add-mask::$CLEAN_USER"
 
-          # Escape backslashes and double quotes for lftp script
           ESC_USER=$(printf '%s' "$CLEAN_USER" | sed 's/\\/\\\\/g; s/"/\\"/g')
           ESC_PASS=$(printf '%s' "$FTP_PASS" | sed 's/\\/\\\\/g; s/"/\\"/g')
 
           LFTP_COMMON="
-            set ftp:ssl-allow true;
-            set ftp:ssl-force false;
-            set ssl:verify-certificate false;
+            set ftp:ssl-allow false;
             set ftp:passive-mode true;
             set net:timeout 30;
             set net:max-retries 3;
@@ -76,6 +73,7 @@ jobs:
           TARGET_DIR="${FTP_DIR_OVERRIDE:-}"
           if [ -z "$TARGET_DIR" ]; then
             ROOT_LIST=$(lftp -e "$LFTP_COMMON cls -1; bye" 2>&1 || true)
+            echo "Detected FTP root entries count: $(echo "$ROOT_LIST" | wc -l)"
             if echo "$ROOT_LIST" | grep -qxE "public_html/?"; then
               TARGET_DIR="public_html"
             else
